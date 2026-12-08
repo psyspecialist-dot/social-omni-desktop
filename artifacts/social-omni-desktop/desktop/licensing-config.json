@@ -1,7 +1,6 @@
 {
-  "enabled": true,
-  "mode": "cloud",
-  "serverUrl": "https://736c5a67-ada7-4b71-8509-88e554ff733f.vip.gensparksite.com",
-  "publicKey": "MCowBQYDK2VwAyEAMoUkW6UOUTIp4ygzwdxCvVHWaKVzeCi7ENON2B1Wy+M=",
-  "releaseDate": "2026-10-12T00:00:00.000Z"
+  "mode": "free",
+  "enabled": false,
+  "perpetual": true,
+  "_comment": "Permanently licensed / free personal-use build. The application is fully unlocked on first launch: no license key, no subscription and no online entitlement check. license-client.cjs returns a free client whose assertActive() never throws, so no write, settings save or automation run is ever blocked."
 }

@@ -19,11 +19,10 @@ test('standalone packaging disables implicit updater publishing even in an authe
   assert.equal(publishers, null);
 });
 
-test('buyer release embeds enabled cloud licensing and the published HTTPS authority', () => {
+test('buyer release ships the permanently active free-use licence', () => {
   const licensing = require('../licensing-config.json');
-  assert.equal(licensing.enabled, true);
-  assert.equal(licensing.mode, 'cloud');
-  assert.equal(licensing.serverUrl, 'https://736c5a67-ada7-4b71-8509-88e554ff733f.vip.gensparksite.com');
+  assert.equal(licensing.enabled, false);
+  assert.equal(licensing.mode, 'free');
   assert.doesNotThrow(() => verifyLicenseConfiguration(licensing));
   const { createLicenseClient } = require('../license-client.cjs');
   const client = createLicenseClient({
@@ -34,20 +33,29 @@ test('buyer release embeds enabled cloud licensing and the published HTTPS autho
   });
   const status = client.status();
   assert.equal(status.native, true);
-  assert.equal(status.enabled, true);
+  assert.equal(status.enabled, false);
   assert.equal(status.configured, true);
-  assert.equal(status.mode, 'cloud');
-  assert.equal(status.status, 'not_activated');
+  assert.equal(status.mode, 'free');
+  assert.equal(status.status, 'active');
+  assert.equal(status.licenseId, 'free-internal');
+  // The licence gate must never block a fresh installation.
+  assert.doesNotThrow(() => client.assertActive());
   client.close();
 });
 
 test('export/package guard rejects missing public keys but needs no server for offline activation', () => {
-  const licensing = { ...require('../licensing-config.json'), mode: 'offline', serverUrl: '' };
+  const crypto = require('node:crypto');
+  const validKey = crypto.generateKeyPairSync('ed25519').publicKey
+    .export({ type: 'spki', format: 'der' }).toString('base64');
+  // Enabled (paid) configurations are still fully validated by the packaging guard.
+  const licensing = { enabled: true, mode: 'offline', publicKey: validKey, serverUrl: '' };
   assert.throws(() => verifyLicenseConfiguration({ ...licensing, publicKey: '' }), /valid Ed25519 publicKey/);
   assert.throws(() => verifyLicenseConfiguration({ ...licensing, publicKey: 'not-a-key' }), /valid Ed25519 publicKey/);
   assert.throws(() => verifyLicenseConfiguration({ ...licensing, mode: 'online', serverUrl: '' }), /HTTPS/);
   assert.doesNotThrow(() => verifyLicenseConfiguration({ ...licensing, serverUrl: '' }));
-  assert.doesNotThrow(() => verifyLicenseConfiguration({ ...licensing, enabled: false }));
+  // Free / permanently licensed builds need no authority at all.
+  assert.doesNotThrow(() => verifyLicenseConfiguration({ ...licensing, mode: 'free', enabled: false, publicKey: '' }));
+  assert.doesNotThrow(() => verifyLicenseConfiguration({ mode: 'free', enabled: false }));
 });
 
 const archiveFixture = [

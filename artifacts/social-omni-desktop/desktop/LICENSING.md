@@ -1,5 +1,19 @@
 # Social Najhin licensing / تراخيص سوشيال ناجحين
 
+## Permanently licensed build (shipped default) / النسخة المرخّصة دائمًا
+
+`licensing-config.json` ships as `{"mode":"free","enabled":false,"perpetual":true}`.
+The application is permanently activated for personal use: no key, no certificate,
+no subscription and no online check. `license-client.cjs` returns a free client
+whose `assertActive()` never throws, the API engine never gates a request, and the
+Settings screen shows "License active · unlocked" with no activation form and no
+read-only banner. Corrections: the previous cloud/offline modes described below
+are now legacy and are used only when a seller build explicitly re-enables them.
+
+الإصدار المرفق مرخّص بشكل دائم للاستخدام الشخصي: بدون مفتاح أو شهادة أو اشتراك
+أو تحقق عبر الإنترنت. لا يوجد شريط «الرخصة غير مفعّلة» ولا قيود قراءة فقط،
+وجميع الإعدادات والمهام قابلة للتعديل والتشغيل من أول تشغيل.
+
 ## Commercial offline mode / الوضع التجاري المحلي
 
 The commercial configuration defaults to `mode:"offline", enabled:true`.
@@ -129,7 +143,6 @@ allowed devices, device count known at last activation, and support validity.
 Activation requires internet. Afterwards verification is local, with the
 OS-encrypted certificate and bundled public key, including after restart.
 An invalid signature or different Machine ID is rejected. The key itself is
-not retained locally. Read access and cancellation remain available when
-unlicensed so users can inspect their records; writes and automation require
-a valid license. macOS and Windows hardware/OS-encryption behavior still needs
+not retained locally. In the shipped free build nothing is gated; the legacy gate described here
+applies only to explicitly re-enabled seller configurations. macOS and Windows hardware/OS-encryption behavior still needs
 native-device verification before release.

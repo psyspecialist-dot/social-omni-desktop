@@ -16,8 +16,10 @@ online verification and does not fall back to a local certificate. Existing loca
 certificates are preserved. Signing out does not release the device seat;
 detaching this device requires confirmation and revokes its sessions.
 
-Legacy offline/SNK licensing instructions elsewhere apply only to explicit
-seller builds configured in those legacy modes, not to this cloud build.
+This build is permanently licensed for personal use: `licensing-config.json`
+uses `mode:"free", enabled:false`, so the app starts unlocked with no key, no
+subscription and no online entitlement check. Legacy offline/SNK/cloud licensing
+instructions elsewhere apply only to explicit seller builds that re-enable them.
 
 ## Production installers
 

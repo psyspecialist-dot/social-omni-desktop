@@ -29,8 +29,14 @@ test('offline activation, restart, wrong device, tampering, removal and disabled
     await assert.rejects(() => createLicenseClient({ ...options, secureStore: { available: () => false } }).activate(token), /encryption/);
     client.remove(); assert.equal(client.status().status, 'not_activated');
     await client.activate(token); assert.equal(client.status().status, 'active');
+    // Permanently licensed / free personal-use build: enabled:false means unlocked and active.
     const disabled = createLicenseClient({ ...options, config: { enabled: false } });
-    assert.equal(disabled.status().status, 'disabled'); assert.doesNotThrow(() => disabled.assertActive());
+    assert.equal(disabled.status().status, 'active'); assert.equal(disabled.status().mode, 'free');
+    assert.doesNotThrow(() => disabled.assertActive());
+    const free = createLicenseClient({ ...options, config: { mode: 'free', enabled: false } });
+    assert.equal(free.status().status, 'active'); assert.equal(free.status().licenseId, 'free-internal');
+    assert.doesNotThrow(() => free.assertActive());
+    assert.doesNotThrow(() => createLicenseClient({ ...options, config: undefined }).assertActive());
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 test('native editing exposes platform roles and verifies clipboard content', () => {

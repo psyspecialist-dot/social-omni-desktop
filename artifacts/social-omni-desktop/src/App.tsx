@@ -478,7 +478,7 @@ function Settings({ license, perform, settings, saveSettings, theme, setTheme, s
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   const saveDelay = () => { setNote(''); saveSettings({ delayMin: min, delayMax: max }).then(() => setNote(t('Delay settings saved.'))).catch(e => setNote(e instanceof Error ? e.message : t('Could not save.'))); };
   return <main className="page">
-    <PageHeading eyebrow="Make the desk yours" title="Settings & License" subtitle="Preferences, local data controls, and license activation." />
+    <PageHeading eyebrow="Make the desk yours" title="Settings & License" subtitle="Preferences, local data controls, and a permanently active license." />
     <div className="settings-layout">
       <nav className="settings-nav" aria-label={t('Settings sections')}><button onClick={() => go('appearance')} data-testid="settings-nav-appearance">{t('Appearance')}</button><button onClick={() => go('local-data')} data-testid="settings-nav-local-data">{t('Local data')}</button><button onClick={() => go('simulation')} data-testid="settings-nav-simulation">{t('Simulation')}</button><button onClick={() => go('license')} data-testid="settings-nav-license">{t('License')}</button></nav>
       <div className="settings-content">

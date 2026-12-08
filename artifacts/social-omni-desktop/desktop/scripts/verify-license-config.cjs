@@ -6,10 +6,11 @@ function verifyLicenseConfiguration(config) {
   if (!config || typeof config.enabled !== 'boolean') {
     throw new Error('License configuration must explicitly set enabled to true or false.');
   }
-  if (!['offline', 'online', 'cloud'].includes(config.mode)) {
-    throw new Error('License configuration must explicitly select offline, online or cloud mode.');
+  if (!['offline', 'online', 'cloud', 'free'].includes(config.mode)) {
+    throw new Error('License configuration must explicitly select offline, online, cloud or free mode.');
   }
-  if (!config.enabled) return config; // Preserve the owner's intentional source-build toggle.
+  // Permanently licensed / free personal-use build: nothing else to validate.
+  if (config.mode === 'free' || !config.enabled) return config;
   if (config.mode === 'cloud') {
     let url;
     try { url = new URL(config.serverUrl); } catch {
