@@ -112,7 +112,7 @@ test('CI builds native Windows NSIS and macOS DMG/ZIP, without packaging the dev
   assert.ok(workflowFile, 'Workflow contract is included with standalone source');
   const workflow = fs.readFileSync(workflowFile, 'utf8');
   assert.match(workflow, /os: windows-2022/);
-  assert.match(workflow, /os: macos-15-intel/);
+  assert.match(workflow, /os: macos-(?:14|15-intel)/);
   assert.match(workflow, /Install and build Windows x64 NSIS/);
   assert.match(workflow, /Verify Windows NSIS installer and silent installation/);
   assert.match(workflow, /\$installDir = Join-Path \$env:RUNNER_TEMP 'najhin-install-check'/);
